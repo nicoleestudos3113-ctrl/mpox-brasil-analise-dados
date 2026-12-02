@@ -1,0 +1,8 @@
+# Ambiente virtual e cache do Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Arquivos temporários do Excel
+~$*.xlsx
