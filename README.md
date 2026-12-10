@@ -78,3 +78,4 @@ Os resultados acima correspondem aos arquivos usados na análise. Versões mais 
 
 - **Nicole S. Damaceno**: [LinkedIn](https://www.linkedin.com/in/nicole-s-damaceno-182886363/)
 - **Rafaela De Agustini Ramirez**: [LinkedIn](https://www.linkedin.com/in/rafaela-r-5800571ab)
+- **Kauã Kewen**: linkedin.com/in/kauakewen 
