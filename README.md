@@ -74,6 +74,39 @@ No Google Colab, o notebook solicita o upload dos arquivos caso não os encontre
 
 Os resultados acima correspondem aos arquivos usados na análise. Versões mais recentes da base podem gerar números diferentes.
 
+# Mpox no Brasil (2022–2026): painel de gráficos em Excel
+
+Planilha com **16 gráficos**, cada um em sua própria aba, a partir de **75.417 notificações de mpox** (maio/2022 a setembro/2026). Todas as tabelas de apoio usam **fórmulas** (`COUNTIFS`, `SUMPRODUCT`) sobre a aba `Dados`, então tudo se atualiza se a base mudar.
+
+## Gráficos incluídos
+
+| Perfil | Tempo | Território | Clínico e qualidade |
+|---|---|---|---|
+| Faixa etária | Notificações por ano | Notificações por estado | HIV e IST ativa (confirmados) |
+| Sexo | Confirmados por ano | Estado por ano | Sintomas mais registrados |
+| Raça/cor | Pico de 2022 (mês a mês) | Taxa de confirmação por estado | Classificação final |
+| Pirâmide etária | Curva mensal 2022–2026 | | Campos ignorados ou vazios |
+| | Atraso sintomas → notificação | | |
+
+## Alguns resultados
+
+- **2022 concentrou 65% das notificações** (49.406 de 75.417), com pico em **agosto de 2022** (17.583 notificações, cerca de 36% do ano).
+- **São Paulo** responde por cerca de 37% das notificações do país.
+- **Homens** são cerca de 65% das notificações, e a faixa de **20 a 29 anos** é a mais afetada.
+- **19,7%** das notificações foram classificadas como confirmadas (14.860).
+
+## Premissas e limitações
+
+- A planilha não traz legenda para `classi_fin`. Assumi **1 = confirmado** e **2 = descartado**. Para mudar, edite a célula `B3` da aba *Confirmados por Ano* e os gráficos se atualizam.
+- Há **2 idades inválidas** (acima de 110 anos), **176 registros sem UF** e **948 sem data de início dos sintomas**. Eles contam nos totais, mas ficam fora dos gráficos correspondentes.
+- **HIV e IST ativa** têm muitos valores "ignorados" (23% e 72% entre os confirmados). Interprete as barras cinzas como falta de informação.
+- **2026 é um ano parcial** (dados até 09/09/2026).
+- Texto azul nas abas = parâmetro editável (faixas, códigos, rótulos).
+
+## Como usar
+
+Abra o arquivo `mpox_dados_graficos.xlsx` no Excel. A aba `Dados` tem a base, a aba `Resumo` traz a legenda dos códigos, e as demais abas têm um gráfico cada.
+
 ## Autoras
 
 - **Nicole S. Damaceno**: [LinkedIn](https://www.linkedin.com/in/nicole-s-damaceno-182886363/)
