@@ -107,6 +107,41 @@ Planilha com **16 gráficos**, cada um em sua própria aba, a partir de **75.417
 
 Abra o arquivo `mpox_dados_graficos.xlsx` no Excel. A aba `Dados` tem a base, a aba `Resumo` traz a legenda dos códigos, e as demais abas têm um gráfico cada.
 
+
+## Análise exploratória e estatística em Excel
+
+A análise foi desenvolvida diretamente no Microsoft Excel, utilizando os dados originais disponibilizados pelo OpenDataSUS, referentes ao período de 2022 a 2026.
+
+O processo envolve a consolidação das bases de dados, a organização das informações e a construção individual das tabelas, fórmulas estatísticas e gráficos, permitindo a conferência e interpretação dos resultados em cada etapa.
+
+### Metodologia
+
+- Consolidação dos cinco arquivos originais em uma única base de dados.
+- Organização e tratamento das informações.
+- Construção de tabelas dinâmicas.
+- Aplicação individual de fórmulas para cálculos estatísticos.
+- Comparação entre notificações e casos confirmados.
+- Cálculo dos percentuais de confirmação.
+- Análise da distribuição temporal, geográfica e demográfica.
+- Elaboração de gráficos comparativos.
+
+### Análises estatísticas em desenvolvimento
+
+- Média, mediana e moda.
+- Amplitude, variância e desvio padrão.
+- Coeficiente de variação.
+- Correlação de Pearson.
+- Regressão linear e quadrática.
+- Análise de tendências temporais.
+
+### Tecnologias utilizadas
+
+Microsoft Excel, tabelas dinâmicas, funções matemáticas e estatísticas e ferramentas de visualização de dados.
+
+### Status do projeto
+
+🟡 Em desenvolvimento — os resultados são conferidos individualmente e a planilha é atualizada progressivamente conforme o avanço das análises.
+
 ## Autoras
 
 - **Nicole S. Damaceno**: [LinkedIn](https://www.linkedin.com/in/nicole-s-damaceno-182886363/)
