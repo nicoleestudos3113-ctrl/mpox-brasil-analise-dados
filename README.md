@@ -1,6 +1,6 @@
 # Mpox no Brasil | 2022–2026
 
-Análise exploratória e estatística das notificações de Mpox no Brasil, com dados do OpenDataSUS. O projeto cobre a preparação e validação da base, estatística descritiva, comparações temporais, regionais e demográficas, correlação e regressão.
+Análise exploratória e estatística das notificações de Mpox no Brasil, com dados do OpenDataSUS. O projeto cobre a preparação e validação da base, estatística descritiva, comparações temporais, regionais e demográficas, correlação, regressão e projeção exploratória para 2027.
 
 ## Dados
 
@@ -76,7 +76,7 @@ Os resultados acima correspondem aos arquivos usados na análise. Versões mais 
 
 # Mpox no Brasil (2022–2026): painel de gráficos em Excel
 
-Planilha com **16 gráficos**, cada um em sua própria aba, a partir de **75.417 notificações de mpox** (maio/2022 a setembro/2026). Todas as tabelas de apoio usam **fórmulas** (`COUNTIFS`, `SUMPRODUCT`) sobre a aba `Dados`, então tudo se atualiza se a base mudar.
+Planilha com **16 gráficos**, cada um em sua própria aba, a partir de **75.417 notificações de Mpox** (maio/2022 a setembro/2026). Todas as tabelas de apoio usam **fórmulas** (`COUNTIFS`, `SUMPRODUCT`) sobre a aba `Dados`, então tudo se atualiza se a base mudar.
 
 ## Gráficos incluídos
 
@@ -107,43 +107,85 @@ Planilha com **16 gráficos**, cada um em sua própria aba, a partir de **75.417
 
 Abra o arquivo `mpox_dados_graficos.xlsx` no Excel. A aba `Dados` tem a base, a aba `Resumo` traz a legenda dos códigos, e as demais abas têm um gráfico cada.
 
-
-## Análise exploratória e estatística em Excel
+# Mpox no Brasil (2022–2026): análise exploratória e estatística em Excel
 
 A análise foi desenvolvida diretamente no Microsoft Excel, utilizando os dados originais disponibilizados pelo OpenDataSUS, referentes ao período de 2022 a 2026.
 
-O processo envolve a consolidação das bases de dados, a organização das informações e a construção individual das tabelas, fórmulas estatísticas e gráficos, permitindo a conferência e interpretação dos resultados em cada etapa.
+O trabalho envolve a consolidação das bases de dados, a organização das informações e a construção individual das tabelas, fórmulas estatísticas e gráficos, permitindo a conferência e interpretação dos resultados em cada etapa.
 
-### Metodologia
+## Metodologia
 
 - Consolidação dos cinco arquivos originais em uma única base de dados.
 - Organização e tratamento das informações.
 - Construção de tabelas dinâmicas.
-- Aplicação individual de fórmulas para cálculos estatísticos.
+- Aplicação individual de fórmulas matemáticas e estatísticas.
 - Comparação entre notificações e casos confirmados.
 - Cálculo dos percentuais de confirmação.
 - Análise da distribuição temporal, geográfica e demográfica.
-- Elaboração de gráficos comparativos.
+- Elaboração de tabelas e gráficos comparativos.
+- Análise do comportamento histórico das notificações.
 
-### Análises estatísticas em desenvolvimento
+## Análises estatísticas realizadas
 
-- Média, mediana e moda.
-- Amplitude, variância e desvio padrão.
-- Coeficiente de variação.
+### Estatística descritiva
+
+- Média aritmética
+- Mediana
+- Moda
+- Amplitude
+- Variância
+- Desvio padrão
+- Coeficiente de variação
+
+### Análises comparativas
+
+- Distribuição anual e mensal.
+- Comparação entre estados brasileiros.
+- Distribuição por sexo e raça/cor.
+- Comparação entre notificações e casos confirmados.
+- Percentuais de confirmação.
+
+### Correlação e regressão
+
 - Correlação de Pearson.
-- Regressão linear e quadrática.
+- Regressão linear.
+- Regressão quadrática.
 - Análise de tendências temporais.
 
-### Tecnologias utilizadas
+## Projeção exploratória para 2027
 
-Microsoft Excel, tabelas dinâmicas, funções matemáticas e estatísticas e ferramentas de visualização de dados.
+A partir da série histórica de 2022 a 2026, foi desenvolvida uma projeção exploratória para 2027 utilizando um modelo de regressão quadrática.
 
-### Status do projeto
+Foram elaboradas estimativas mensais e anuais, acompanhadas de tabelas, gráficos e indicadores para facilitar a visualização e interpretação dos resultados.
 
-🟡 Em desenvolvimento — os resultados são conferidos individualmente e a planilha é atualizada progressivamente conforme o avanço das análises.
+### Limitações da projeção
 
-## Autoras
+- Os dados de 2026 correspondem a um período parcial.
+- O comportamento atípico do surto de 2022 influencia o ajuste dos modelos.
+- A regressão quadrática representa uma extrapolação matemática da série histórica.
+- Os resultados da avaliação histórica dos modelos demonstram limitações em sua capacidade preditiva.
+- Os valores projetados devem ser interpretados como estimativas exploratórias, e não como previsões epidemiológicas confiáveis.
+
+## Tecnologias utilizadas
+
+- Microsoft Excel
+- Tabelas dinâmicas
+- Funções matemáticas e estatísticas
+- Gráficos e visualização de dados
+- Modelos de regressão
+
+## Arquivo da análise
+
+A planilha completa, contendo as tabelas, fórmulas, gráficos e projeções, está disponível no repositório:
+
+[Análise estatística de Mpox em Excel](./mpox_analise_estatistica.xlsx)
+
+## Status da análise em Excel
+
+✅ Concluída — análise exploratória e estatística, visualizações e projeção exploratória para 2027 finalizadas.
+
+## Autores
 
 - **Nicole S. Damaceno**: [LinkedIn](https://www.linkedin.com/in/nicole-s-damaceno-182886363/)
 - **Rafaela De Agustini Ramirez**: [LinkedIn](https://www.linkedin.com/in/rafaela-r-5800571ab)
-- **Kauã Kewen**: linkedin.com/in/kauakewen 
+- **Kauã Kewen**: [LinkedIn](https://www.linkedin.com/in/kauakewen)
