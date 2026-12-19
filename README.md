@@ -1,191 +1,175 @@
-# Mpox no Brasil | 2022–2026
+# Análise Epidemiológica da Mpox no Brasil | 2022–2026
 
-Análise exploratória e estatística das notificações de Mpox no Brasil, com dados do OpenDataSUS. O projeto cobre a preparação e validação da base, estatística descritiva, comparações temporais, regionais e demográficas, correlação, regressão e projeção exploratória para 2027.
+Estudo exploratório e estatístico das notificações de Mpox no Brasil, utilizando dados públicos do OpenDataSUS. O projeto investiga padrões temporais, geográficos, demográficos e clínicos, além de avaliar modelos estatísticos e desenvolver um cenário exploratório para 2027.
 
-## Dados
+A pesquisa integra conceitos de Ciência de Dados, Ciência da Computação e Saúde Pública, transformando registros epidemiológicos em indicadores para apoiar o monitoramento da doença.
 
-- **Fonte:** cinco arquivos CSV do OpenDataSUS (2022 a 2026) e dicionário de dados de 26/05/2026.
-- **Volume:** 75.417 notificações, das quais 14.860 confirmadas laboratorialmente.
-- **Cobertura:** de 13/05/2022 a 09/09/2026.
-- **Unidade de análise:** notificação, e não pessoa única.
+## Objetivos
 
-## Etapas da análise
+- Analisar a evolução das notificações e confirmações laboratoriais de Mpox no Brasil.
+- Identificar padrões temporais, geográficos, demográficos e clínicos.
+- Avaliar a qualidade e a consistência das informações disponíveis.
+- Aplicar métodos estatísticos para identificar tendências e correlações.
+- Comparar modelos de regressão e avaliar sua capacidade preditiva.
+- Elaborar um cenário exploratório de confirmações para 2027.
 
-1. Importação e auditoria dos arquivos
-2. Seleção de variáveis
-3. Validação de idades e datas
-4. Decodificação das variáveis categóricas
-5. Estatística descritiva das contagens mensais
-6. Comparação por ano, estado, região, perfil demográfico, clínico e idade
-7. Correlação de Pearson e Spearman
-8. Regressão linear e quadrática, média móvel e avaliação em período histórico de teste
+## Dados utilizados
+
+**Fonte:** OpenDataSUS — conjunto de dados e-SUS Sinan/Mpox.
+
+- Arquivos: cinco bases CSV referentes a 2022–2026.
+- Período observado: 13/05/2022 a 09/09/2026.
+- Total de registros: 75.417 notificações.
+- Casos confirmados laboratorialmente: 14.860 (19,70%).
+- Unidade de análise: notificação, e não pessoa única.
+
+## Metodologia e etapas da análise
+
+1. Importação e integração dos cinco arquivos CSV.
+2. Auditoria da qualidade e consistência dos dados.
+3. Tratamento de valores ausentes e identificação de inconsistências.
+4. Seleção e organização das variáveis relevantes.
+5. Decodificação das variáveis categóricas com apoio do dicionário de dados.
+6. Análise exploratória e estatística descritiva.
+7. Comparações temporais, geográficas, demográficas e clínicas.
+8. Aplicação de correlações de Pearson e Spearman.
+9. Desenvolvimento de regressões linear e polinomial de segundo grau.
+10. Validação temporal dos modelos utilizando MAE e RMSE.
+11. Elaboração de cenário exploratório para 2027.
 
 ## Principais resultados
 
-Os resultados consideram as notificações confirmadas laboratorialmente.
+### Distribuição anual de casos confirmados
 
-| Ano da notificação | Confirmados |
-|---|---|
+| Ano | Confirmados |
+|---|---:|
 | 2022 | 10.591 |
 | 2023 | 778 |
 | 2024 | 1.989 |
 | 2025 | 1.073 |
-| 2026 (até 09/09) | 429 |
+| 2026* | 429 |
+| **Total** | **14.860** |
 
-- **Pico:** 4.185 notificações em agosto de 2022.
-- **Distribuição mensal (jun/2022 a ago/2026):** média de 291,33 e mediana de 86. A diferença reflete o peso do surto de 2022.
-- **Região de residência:** o Sudeste concentra 9.188 casos (61,8%). São Paulo responde por 40,2% do total e o Rio de Janeiro por 13,9%.
-- **Sexo:** 92,95% masculino e 6,84% feminino.
-- **Idade:** média de 33,1 anos e mediana de 32. A faixa de 30 a 59 anos reúne 62,8% dos casos.
-- **HIV:** 35,98% sim, 40,58% não e 23,44% ignorado.
-- **Modelos:** no período de teste (out/2025 a ago/2026), a referência constante (MAE 24,09) superou as regressões linear (458,10) e quadrática (954,77). As regressões descrevem o histórico, mas não servem para previsão.
+*2026 corresponde a um período parcial, até 09/09/2026.*
 
-## Limitações
+### Principais indicadores
 
-- As contagens não são ajustadas pela população e, portanto, não representam taxas de incidência.
-- Não há identificador individual validado. Registros repetidos foram mantidos.
-- O dicionário descreve a idade em códigos de quatro dígitos, mas os arquivos trazem valores simples. A interpretação em anos é provisória.
-- Há 452 registros com início dos sintomas posterior à notificação. Eles foram sinalizados, sem correção.
-- O campo de IST ativa está ignorado em 72,24% dos confirmados.
-- Os dados de 2026 podem estar incompletos.
-- Correlação não implica causalidade, e a série apresenta autocorrelação.
-
-## Tecnologias
-
-Python, Jupyter Notebook / Google Colab, pandas, NumPy, Matplotlib, scikit-learn e IPython.
-
-## Como executar
-
-1. Clone este repositório.
-2. Instale as dependências:
-
-   ```bash
-   pip install pandas numpy matplotlib scikit-learn jupyter
-   ```
-
-3. Baixe os dados no OpenDataSUS e salve-os na mesma pasta do notebook, com os nomes `MPX_2022_OPENDATASUS.csv` até `MPX_2026_OPENDATASUS.csv`.
-4. Abra o notebook:
-
-   ```bash
-   jupyter notebook Mpox_Dados.ipynb
-   ```
-
-No Google Colab, o notebook solicita o upload dos arquivos caso não os encontre.
-
-Os resultados acima correspondem aos arquivos usados na análise. Versões mais recentes da base podem gerar números diferentes.
-
-# Mpox no Brasil (2022–2026): painel de gráficos em Excel
-
-Planilha com **16 gráficos**, cada um em sua própria aba, a partir de **75.417 notificações de Mpox** (maio/2022 a setembro/2026). Todas as tabelas de apoio usam **fórmulas** (`COUNTIFS`, `SUMPRODUCT`) sobre a aba `Dados`, então tudo se atualiza se a base mudar.
-
-## Gráficos incluídos
-
-| Perfil | Tempo | Território | Clínico e qualidade |
-|---|---|---|---|
-| Faixa etária | Notificações por ano | Notificações por estado | HIV e IST ativa (confirmados) |
-| Sexo | Confirmados por ano | Estado por ano | Sintomas mais registrados |
-| Raça/cor | Pico de 2022 (mês a mês) | Taxa de confirmação por estado | Classificação final |
-| Pirâmide etária | Curva mensal 2022–2026 | | Campos ignorados ou vazios |
-| | Atraso sintomas → notificação | | |
-
-## Alguns resultados
-
-- **2022 concentrou 65% das notificações** (49.406 de 75.417), com pico em **agosto de 2022** (17.583 notificações, cerca de 36% do ano).
-- **São Paulo** responde por cerca de 37% das notificações do país.
-- **Homens** são cerca de 65% das notificações, e a faixa de **20 a 29 anos** é a mais afetada.
-- **19,7%** das notificações foram classificadas como confirmadas (14.860).
-
-## Premissas e limitações
-
-- A planilha não traz legenda para `classi_fin`. Assumi **1 = confirmado** e **2 = descartado**. Para mudar, edite a célula `B3` da aba *Confirmados por Ano* e os gráficos se atualizam.
-- Há **2 idades inválidas** (acima de 110 anos), **176 registros sem UF** e **948 sem data de início dos sintomas**. Eles contam nos totais, mas ficam fora dos gráficos correspondentes.
-- **HIV e IST ativa** têm muitos valores "ignorados" (23% e 72% entre os confirmados). Interprete as barras cinzas como falta de informação.
-- **2026 é um ano parcial** (dados até 09/09/2026).
-- Texto azul nas abas = parâmetro editável (faixas, códigos, rótulos).
-
-## Como usar
-
-Abra o arquivo `mpox_dados_graficos.xlsx` no Excel. A aba `Dados` tem a base, a aba `Resumo` traz a legenda dos códigos, e as demais abas têm um gráfico cada.
-
-# Mpox no Brasil (2022–2026): análise exploratória e estatística em Excel
-
-A análise foi desenvolvida diretamente no Microsoft Excel, utilizando os dados originais disponibilizados pelo OpenDataSUS, referentes ao período de 2022 a 2026.
-
-O trabalho envolve a consolidação das bases de dados, a organização das informações e a construção individual das tabelas, fórmulas estatísticas e gráficos, permitindo a conferência e interpretação dos resultados em cada etapa.
-
-## Metodologia
-
-- Consolidação dos cinco arquivos originais em uma única base de dados.
-- Organização e tratamento das informações.
-- Construção de tabelas dinâmicas.
-- Aplicação individual de fórmulas matemáticas e estatísticas.
-- Comparação entre notificações e casos confirmados.
-- Cálculo dos percentuais de confirmação.
-- Análise da distribuição temporal, geográfica e demográfica.
-- Elaboração de tabelas e gráficos comparativos.
-- Análise do comportamento histórico das notificações.
-
-## Análises estatísticas realizadas
+- **Pico epidemiológico:** agosto de 2022, com 17.583 notificações e 4.185 confirmações.
+- **Sexo:** 92,95% das confirmações ocorreram em registros do sexo masculino ao nascimento.
+- **Faixa etária:** 96,15% das confirmações estavam concentradas entre adultos de 18 e 59 anos, considerando a interpretação exploratória da variável idade.
+- **Distribuição geográfica:** a região Sudeste concentrou 61,83% das confirmações.
+- **Estados:** São Paulo apresentou 5.973 confirmações, seguido do Rio de Janeiro, com 2.061.
+- **Perfil clínico:** febre (58,08%), cefaleia (37,08%) e dor muscular (29,59%) foram os sintomas mais registrados entre os confirmados.
 
 ### Estatística descritiva
 
-- Média aritmética
-- Mediana
-- Moda
-- Amplitude
-- Variância
-- Desvio padrão
-- Coeficiente de variação
+Considerando os 51 meses completos da série histórica (junho/2022 a agosto/2026):
 
-### Análises comparativas
+| Indicador | Notificações | Confirmados |
+|---|---:|---:|
+| Média mensal | 1.477,45 | 291,33 |
+| Mediana | 446 | 86 |
+| Desvio padrão | 3.152,15 | 705,88 |
+| Coeficiente de variação | 213,35% | 242,29% |
 
-- Distribuição anual e mensal.
-- Comparação entre estados brasileiros.
-- Distribuição por sexo e raça/cor.
-- Comparação entre notificações e casos confirmados.
-- Percentuais de confirmação.
+A diferença entre média e mediana evidencia a influência dos picos registrados durante o surto inicial de 2022.
 
-### Correlação e regressão
+### Correlações
 
-- Correlação de Pearson.
-- Regressão linear.
-- Regressão quadrática.
-- Análise de tendências temporais.
+| Comparação | Pearson | Spearman |
+|---|---:|---:|
+| Notificações x confirmações | 0,954 | 0,663 |
+| Tempo x notificações | -0,444 | -0,374 |
+| Tempo x confirmações | -0,432 | -0,332 |
 
-## Projeção exploratória para 2027
+Os resultados indicam associação positiva entre notificações e confirmações, além de uma tendência temporal geral de redução, com oscilações ao longo do período.
 
-A partir da série histórica de 2022 a 2026, foi desenvolvida uma projeção exploratória para 2027 utilizando um modelo de regressão quadrática.
+## Modelagem estatística e validação
 
-Foram elaboradas estimativas mensais e anuais, acompanhadas de tabelas, gráficos e indicadores para facilitar a visualização e interpretação dos resultados.
+Foram desenvolvidos modelos de regressão linear e polinomial de segundo grau para avaliar o comportamento histórico das séries.
 
-### Limitações da projeção
+A validação temporal dos casos confirmados utilizou 35 meses para treinamento e 16 meses para teste (maio/2025 a agosto/2026).
 
-- Os dados de 2026 correspondem a um período parcial.
-- O comportamento atípico do surto de 2022 influencia o ajuste dos modelos.
-- A regressão quadrática representa uma extrapolação matemática da série histórica.
-- Os resultados da avaliação histórica dos modelos demonstram limitações em sua capacidade preditiva.
-- Os valores projetados devem ser interpretados como estimativas exploratórias, e não como previsões epidemiológicas confiáveis.
+| Modelo | MAE | RMSE |
+|---|---:|---:|
+| Referência constante | 36,19 | 41,54 |
+| Regressão linear | 614,62 | 633,65 |
+| Regressão quadrática | 1.596,80 | 1.769,77 |
+
+A referência constante apresentou o melhor desempenho no período de teste, demonstrando que os modelos de regressão avaliados não foram adequados para extrapolar o comportamento epidemiológico da série.
+
+## Cenário exploratório para 2027
+
+Com base no último mês completo observado, agosto de 2026, foi elaborado um cenário de estabilidade utilizando a referência constante de 30 confirmações mensais.
+
+- Referência mensal: 30 confirmações.
+- Período considerado: 12 meses.
+- Total estimado no cenário: 360 confirmações em 2027.
+
+**Importante:** esse resultado representa um cenário matemático condicional, e não uma previsão epidemiológica confiável. Não incorpora possíveis mudanças na circulação viral, vacinação, testagem, sazonalidade ou novos surtos.
+
+## Análise e visualização em Excel
+
+O Microsoft Excel foi utilizado como ferramenta principal do estudo, com apoio do Power Query para integração e tratamento das bases.
+
+Foram desenvolvidas análises utilizando:
+
+- Tabelas dinâmicas.
+- Fórmulas matemáticas e estatísticas.
+- Indicadores descritivos.
+- Correlações e regressões.
+- Gráficos temporais e comparativos.
+- Análises demográficas, geográficas e clínicas.
+- Validação de modelos estatísticos.
+- Cenário exploratório para 2027.
+
+## Python e processamento de dados
+
+Como ferramenta complementar, foi utilizado Python no Google Colab, principalmente com a biblioteca pandas, para:
+
+- Leitura e integração dos arquivos CSV.
+- Identificação do ano de origem dos registros.
+- Inspeção e organização das bases.
+- Análises estatísticas complementares.
 
 ## Tecnologias utilizadas
 
 - Microsoft Excel
-- Tabelas dinâmicas
-- Funções matemáticas e estatísticas
-- Gráficos e visualização de dados
-- Modelos de regressão
+- Power Query
+- Python
+- Google Colab
+- pandas
+- Arquivos CSV
+- OpenDataSUS
 
-## Arquivo da análise
+## Limitações do estudo
 
-A planilha completa, contendo as tabelas, fórmulas, gráficos e projeções, está disponível no repositório:
+- Os registros representam notificações, não indivíduos únicos.
+- Não foram utilizados denominadores populacionais para calcular taxas de incidência.
+- Foram identificadas inconsistências e informações ausentes na base.
+- A interpretação da variável idade é provisória, devido à divergência entre os valores disponibilizados e a codificação descrita no dicionário.
+- Os dados de 2026 correspondem a um período parcial.
+- A ausência de identificador individual validado impede a confirmação de duplicidades.
+- Os modelos avaliados apresentaram limitações de desempenho preditivo.
+- A projeção para 2027 depende da hipótese de estabilidade mensal.
 
-[Análise estatística de Mpox em Excel](./mpox_analise_estatistica.xlsx)
+## Conclusão
 
-## Status da análise em Excel
+O estudo demonstrou como ferramentas de análise de dados podem contribuir para a investigação de fenômenos epidemiológicos, permitindo organizar grandes volumes de informações, identificar padrões e produzir indicadores interpretáveis.
 
-✅ Concluída — análise exploratória e estatística, visualizações e projeção exploratória para 2027 finalizadas.
+A integração entre Microsoft Excel, Power Query e Python possibilitou desenvolver um processo de tratamento, auditoria, análise estatística e visualização de dados, destacando a importância da qualidade da informação e da validação dos modelos antes de sua aplicação em cenários futuros.
+
+## Referência do estudo
+
+**Análise Epidemiológica da Mpox no Brasil entre 2022 e 2026: Estudo de Séries Temporais e Projeção para 2027.**
+
+Trabalho desenvolvido e apresentado no VI Congresso Brasileiro de Ensino, Pesquisa e Extensão (ENSIPEX).
 
 ## Autores
 
-- **Nicole S. Damaceno**: [LinkedIn](https://www.linkedin.com/in/nicole-s-damaceno-182886363/)
-- **Rafaela De Agustini Ramirez**: [LinkedIn](https://www.linkedin.com/in/rafaela-r-5800571ab)
-- **Kauã Kewen**: [LinkedIn](https://www.linkedin.com/in/kauakewen)
+- Nicole S. Damaceno: [LinkedIn](https://www.linkedin.com/in/nicole-s-damaceno-182886363/)
+- Rafaela De Agustini Ramirez: [LinkedIn](https://www.linkedin.com/in/rafaela-r-5800571ab)
+- Kauã Kewen: [LinkedIn](https://www.linkedin.com/in/kauakewen)
+
+## Professora auxiliar
+- Luciana de Castro Lugli: https://www.linkedin.com/in/luciana-lugli-49661729b/
